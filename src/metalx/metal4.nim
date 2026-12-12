@@ -22,7 +22,8 @@ type
   MTL4AlphaToCoverageState* = distinct NSUInteger
   MTL4AlphaToOneState* = distinct NSUInteger
 
-  MTLClearColor* = object
+  # Objective-C passes this four-double struct by value in setClearColor:.
+  MTLClearColor* {.bycopy.} = object
     red*: cdouble
     green*: cdouble
     blue*: cdouble

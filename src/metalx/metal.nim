@@ -18,7 +18,8 @@ type
   MTLBlendFactor* = distinct NSUInteger
   MTLBlendOperation* = distinct NSUInteger
 
-  MTLClearColor* = object
+  # Objective-C passes this four-double struct by value in setClearColor:.
+  MTLClearColor* {.bycopy.} = object
     red*: cdouble
     green*: cdouble
     blue*: cdouble
@@ -322,4 +323,3 @@ template copyToBuf*[T](buf: MTLBuffer, src: seq[T], bytes: int) =
   assert not dst.isNil, "MTLBuffer cannot be nil"
   assert src.len() * sizeof(T) >= bytes, "buffer src too small"
   copyMem(dst, src[0].addr, bytes)
-
