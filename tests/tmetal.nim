@@ -27,6 +27,15 @@ suite "metal 1-3 wrappers":
       )
     )
 
+  test "color attachments round-trip all four clear-color components":
+    let descriptor = MTLRenderPassColorAttachmentDescriptor.alloc().init()
+    require not descriptor.isNil
+    defer:
+      descriptor.release()
+    let expected = MTLClearColor(red: 0.125, green: 0.25, blue: 0.5, alpha: 0.75)
+    descriptor.setClearColor(expected)
+    check descriptor.clearColor() == expected
+
   test "triangle render path compiles":
     check compiles(setVertexBuffer(MTLRenderCommandEncoder(nil), MTLBuffer(nil), 0, 0))
     check compiles(
