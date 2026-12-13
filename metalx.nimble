@@ -1,4 +1,4 @@
-version       = "0.4.3"
+version       = "0.4.4"
 author        = "Jaremy Creechley"
 description   = "metal bindings"
 license       = "MIT"
